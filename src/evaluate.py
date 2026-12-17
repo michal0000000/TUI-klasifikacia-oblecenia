@@ -16,28 +16,12 @@ plt.close("all")
 
 def show_errors(name, all_labels, all_predictions):
 
-    pairs = [
-        (6, 0),
-        (0, 6),
-        (4, 2),
-        (6, 2),
-        (6, 4),
-        (9, 7)
-    ]
+    indices = [
+        i for i in range(len(all_labels))
+        if all_labels[i] != all_predictions[i]
+    ][:6]
 
-    indices = []
-
-    for true_class, predicted_class in pairs:
-
-        matches = [
-            i for i in range(len(all_labels))
-            if all_labels[i] == true_class
-            and all_predictions[i] == predicted_class
-        ]
-
-        indices.extend(matches[:2])
-
-    fig, axes = plt.subplots(3, 4, figsize=(13, 9))
+    fig, axes = plt.subplots(2, 3, figsize=(12, 8))
 
     for ax in axes.flat:
         ax.axis("off")

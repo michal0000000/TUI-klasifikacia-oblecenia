@@ -1,5 +1,4 @@
-from os import name
-
+import os
 import torch
 import matplotlib.pyplot as plt
 import csv
@@ -9,6 +8,9 @@ from sklearn.metrics import ConfusionMatrixDisplay
 
 from dataset import test_loader, test_data
 from models import MLP, CNN, CNN_Dropout
+
+os.makedirs("results/metrics", exist_ok=True)
+os.makedirs("results/plots", exist_ok=True)
 
 plt.close("all")
 
@@ -117,37 +119,7 @@ def test_model(model_class, name):
 
     plt.close(fig)
 
-    if name == "CNN_Dropout":
-
-        fig, axes = plt.subplots(2, 3, figsize=(10, 6))
-
-        count = 0
-
-        for i in range(len(all_labels)):
-
-            if all_labels[i] != all_predictions[i]:
-
-                image, label = test_data[i]
-
-                ax = axes[count // 3, count % 3]
-
-                ax.imshow(image.squeeze(), cmap="gray")
-
-                ax.set_title(
-                    f"True: {test_data.classes[label]}\n"
-                    f"Pred: {test_data.classes[all_predictions[i]]}"
-                )
-
-                ax.axis("off")
-
-                count += 1
-
-                if count == 6:
-                    break
-
-        plt.tight_layout()
-        fig.savefig("results/plots/CNN_Dropout_errors.png")
-        plt.close(fig)
+    show_errors(name, all_labels, all_predictions)
 
     return [name, parameters, accuracy * 100, macro_f1]
 

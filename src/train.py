@@ -1,3 +1,4 @@
+import os
 import torch
 from torch import nn
 from torch.utils.data import DataLoader
@@ -6,6 +7,10 @@ import csv
 
 from dataset import train_dataset, val_loader
 from models import MLP, CNN, CNN_Dropout
+
+os.makedirs("checkpoints", exist_ok=True)
+os.makedirs("results/metrics", exist_ok=True)
+os.makedirs("results/plots", exist_ok=True)
 
 plt.close("all")
 
@@ -133,6 +138,10 @@ def train_model(model_class, name, epochs=15):
     plot_results(
         name, epochs, train_losses, val_losses,
         train_accuracies, val_accuracies
+    )
+
+    model.load_state_dict(
+        torch.load(f"checkpoints/{name}_best.pth", weights_only=True)
     )
 
     return model
